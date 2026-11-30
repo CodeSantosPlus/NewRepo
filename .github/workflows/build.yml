@@ -34,6 +34,12 @@ jobs:
         uses: gittools/actions/gitversion/setup@a94a3b62ee018ef5346cb08fd0d63d93811fe691 # v3
         with:
           versionSpec: '6.0.x'
+      - name: Debug GitVersion output
+        shell: powershell
+        run: |
+         git status
+         git log -n 5 --oneline
+         & "C:\hostedtoolcache\windows\GitVersion.Tool\6.0.5\dotnet-gitversion.exe" --roll-forward Major . /l console
 
       - name: Determine Version
         id: gitversion
