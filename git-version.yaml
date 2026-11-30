@@ -4,7 +4,7 @@ branches:
  feature:
   tag: alpha-
   regex: (^features)|(^pull)
-master:
+master:  
  tag: ''
  regex: master$
 ignore:
