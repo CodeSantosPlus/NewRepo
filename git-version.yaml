@@ -1,11 +1,10 @@
 workflow: GitHubFlow/v1
-next-version: 1.0.0
 branches:
- feature:
-  tag: alpha-
-  regex: (^features)|(^pull)
-master:  
- tag: ''
- regex: master$
+  feature:
+    tag: alpha-
+    regex: (^features)|(^pull)
+  master:
+    tag: ''
+    regex: master$
 ignore:
  sha: []
