@@ -41,9 +41,17 @@ jobs:
 
       - name: Determine Version
         id: gitversion
-        uses: gittools/actions/gitversion/execute@81f0bc44e27a689ce858668d7a2081ac2387b605 # v4
-        with:
-          configFilePath: 'git-version.yaml'
+        shell: powershell
+        run: |
+          $raw = & "C:\hostedtoolcache\windows\GitVersion.Tool\6.0.5\dotnet-gitversion.exe" --roll-forward Major . /output json /l console
+          $jsonStart = $raw.IndexOf("{")
+          if ($jsonStart -lt 0) {
+            Write-Error "No se encontró JSON en la salida de GitVersion"
+            exit 1
+          }
+          $versionData = $raw.Substring($jsonStart) | ConvertFrom-Json
+          Write-Host "SemVer calculado: $($versionData.SemVer)"
+          "semVer=$($versionData.SemVer)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
       - name: Cache SonarQube Cloud packages
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
