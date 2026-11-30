@@ -40,7 +40,7 @@ jobs:
         uses: gittools/actions/gitversion/execute@v3
         with:
           useConfigFile: true # <-- Le dice que use tu archivo de configuración (Mainline)
-          configFilePath: 'git-version.yml'
+          configFilePath: 'git-version.yaml'
       # ==========================================
 
       - name: Cache SonarQube Cloud packages
