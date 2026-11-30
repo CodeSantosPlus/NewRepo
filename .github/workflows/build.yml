@@ -43,13 +43,17 @@ jobs:
         id: gitversion
         shell: powershell
         run: |
-          $raw = & "C:\hostedtoolcache\windows\GitVersion.Tool\6.0.5\dotnet-gitversion.exe" --roll-forward Major . /output json /l console
-          $jsonStart = $raw.IndexOf("{")
+          $rawLines = & "C:\hostedtoolcache\windows\GitVersion.Tool\6.0.5\dotnet-gitversion.exe" --roll-forward Major . /output json /l console
+          $rawText = ($rawLines | Out-String)
+          $jsonStart = $rawText.IndexOf("{")
           if ($jsonStart -lt 0) {
+            Write-Host "Salida completa de GitVersion:"
+            Write-Host $rawText
             Write-Error "No se encontró JSON en la salida de GitVersion"
             exit 1
           }
-          $versionData = $raw.Substring($jsonStart) | ConvertFrom-Json
+          $jsonText = $rawText.Substring($jsonStart)
+          $versionData = $jsonText | ConvertFrom-Json
           Write-Host "SemVer calculado: $($versionData.SemVer)"
           "semVer=$($versionData.SemVer)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
