@@ -25,28 +25,25 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           fetch-depth: 0
-          fetch-tags: true # <-- RECOMENDADO: Añade esto para descargar también los tags
+          fetch-tags: true
 
-      # ==========================================
-      # AÑADE ESTOS DOS PASOS AQUÍ
-      # ==========================================
       - name: Install GitVersion
         uses: gittools/actions/gitversion/setup@a94a3b62ee018ef5346cb08fd0d63d93811fe691 # v3
         with:
           versionSpec: '6.0.x'
+
       - name: Debug GitVersion output
         shell: powershell
         run: |
-         git status
-         git log -n 5 --oneline
-         & "C:\hostedtoolcache\windows\GitVersion.Tool\6.0.5\dotnet-gitversion.exe" --roll-forward Major . /l console
+          git status
+          git log -n 5 --oneline
+          & "C:\hostedtoolcache\windows\GitVersion.Tool\6.0.5\dotnet-gitversion.exe" --roll-forward Major . /l console
 
       - name: Determine Version
         id: gitversion
         uses: gittools/actions/gitversion/execute@81f0bc44e27a689ce858668d7a2081ac2387b605 # v4
         with:
           configFilePath: 'git-version.yaml'
-      # ==========================================
 
       - name: Cache SonarQube Cloud packages
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
@@ -71,7 +68,7 @@ jobs:
           dotnet tool update dotnet-sonarscanner --tool-path ${{ runner.temp }}\scanner
 
       - name: Authenticate with SonarQube Cloud
-        uses: SonarSource/sonarqube-auth-action@v1.2
+        uses: SonarSource/sonarqube-auth-action@v1.2 # v1.2
         id: auth
 
       - name: Build and analyze
@@ -79,7 +76,7 @@ jobs:
         run: |
           # Opcional: Puedes inyectar la versión calculada en SonarQube con /version:
           # ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"CodeSantosPlus_NewRepo" /o:"codesantosplus" /version:"${{ steps.gitversion.outputs.semVer }}" /d:sonar.token="${{ steps.auth.outputs.sonar-token }}" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml"
-          
+
           ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"CodeSantosPlus_NewRepo" /o:"codesantosplus" /d:sonar.token="${{ steps.auth.outputs.sonar-token }}" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml"
           dotnet build --no-incremental
           dotnet test --no-build --configuration Debug --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
