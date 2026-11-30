@@ -87,7 +87,7 @@ jobs:
         shell: powershell
         run: |
           # Opcional: Puedes inyectar la versión calculada en SonarQube con /version:
-          # ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"CodeSantosPlus_NewRepo" /o:"codesantosplus" /version:"${{ steps.gitversion.outputs.semVer }}" /d:sonar.token="${{ steps.auth.outputs.sonar-token }}" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml"
+          ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"CodeSantosPlus_NewRepo" /o:"codesantosplus" /version:"${{ steps.gitversion.outputs.semVer }}" /d:sonar.token="${{ steps.auth.outputs.sonar-token }}" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml"
 
           ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"CodeSantosPlus_NewRepo" /o:"codesantosplus" /d:sonar.token="${{ steps.auth.outputs.sonar-token }}" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml"
           dotnet build --no-incremental
