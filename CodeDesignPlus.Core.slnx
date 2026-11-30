@@ -1,5 +1,7 @@
 <Solution>
-  <Folder Name="/Solutions Items/" />
+  <Folder Name="/Solutions Items/">
+    <File Path="git-version.yaml" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="CodeDesignPlus.Core/CodeDesignPlus.Core.csproj" />
   </Folder>
